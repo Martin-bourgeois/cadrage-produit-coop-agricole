@@ -9,7 +9,7 @@ Priorisation **MoSCoW** (Must, Should, Could, Won't) et estimation en points (su
 | A1 | En tant qu'agent, je veux enregistrer un producteur (nom, téléphone, village) pour pouvoir lui attribuer ses livraisons. | Must | 3 |
 | A2 | En tant qu'agent, je veux saisir une livraison (produit, poids, prix au kilo) **sans réseau**, pour ne pas bloquer la file d'attente. | Must | 5 |
 | A3 | En tant qu'agent, je veux voir le montant calculé avant de valider, pour l'annoncer au producteur. | Must | 2 |
-| A4 | En tant qu'agent, je veux que mes saisies partent automatiquement quand le réseau revient. | Must | 8 |
+| A4 | En tant qu'agent, je veux que mes saisies partent automatiquement quand le réseau revient. | Must | 8 — *livré* : relance toutes les 30 s tant qu'il reste des collectes en attente |
 | A5 | En tant qu'agent, je veux corriger une saisie non encore synchronisée. | Should | 3 |
 | A6 | En tant qu'agent, je veux scanner la carte du producteur (QR) pour éviter les homonymes. | Could | 5 |
 
@@ -44,6 +44,36 @@ Scénario : synchronisation sans double paiement
 | ID | Story | Priorité | Points |
 |---|---|---|---|
 | C1 | En tant que directeur, je veux voir volumes collectés, montants dus et payés, par semaine. | Should | 5 |
-| C2 | En tant que trésorière, je veux exporter le rapprochement mensuel (collectes ↔ paiements). | Must | 3 |
-| C3 | En tant qu'administrateur, je veux gérer les comptes des agents et leurs droits. | Must | 3 |
+| C2 | En tant que trésorière, je veux exporter le rapprochement mensuel (collectes ↔ paiements). | Must | 3 — *livré* : export CSV depuis l'app, séparateur « ; » |
+| C3 | En tant qu'administrateur, je veux gérer les comptes des agents et leurs droits. | Must | 3 — *livré (étape 1)* : clés API par rôle (agent, caisse, administrateur) ; gestion des clés hors ligne |
 | C4 | Prévisions de récolte par village. | Won't (cette version) | — |
+
+## Épopée D : Contrôler les mouvements d'argent
+
+| ID | Story | Priorité | Points |
+|---|---|---|---|
+| D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 |
+| D2 | En tant que trésorière, je veux un plafond journalier par portefeuille, pour limiter l'effet d'une erreur ou d'une fraude. | Must | 3 |
+| D3 | En tant que trésorière, je veux qu'un paiement qui dépasse le plafond soit refusé avec un motif clair, et non perdu. | Must | 2 |
+| D4 | En tant que directeur, je veux consulter le journal des vérifications et des refus de plafond. | Should | 3 |
+
+Le plafond est appliqué au total des sorties (retraits et transferts) du jour, calendrier UTC. Un refus ne modifie aucun solde.
+
+## Épopée E : Rembourser une erreur
+
+| ID | Story | Priorité | Points |
+|---|---|---|---|
+| E1 | En tant que trésorière, je veux rembourser une collecte payée par erreur, avec une écriture inverse traçable, sans effacer le paiement d'origine. | Must | 5 |
+| E2 | En tant que système, je veux qu'un remboursement ne dépasse jamais le montant payé et ne soit exécuté qu'une fois, même rejoué. | Must | 3 |
+| E3 | En tant que producteur, je veux que mon relevé affiche le remboursement lié à un paiement. | Should | 2 |
+
+## Épopée F : Interfaces et design
+
+| ID | Story | Priorité | Points |
+|---|---|---|---|
+| F1 | En tant qu'agent, je veux me connecter avec une clé remise par la coopérative, et voir clairement quand elle est refusée. | Must | 3 |
+| F2 | En tant qu'agent, je veux des écrans lisibles en plein soleil et utilisables d'une seule main, validés sur le terrain. | Should | 5 |
+| F3 | En tant que trésorière, je veux un tableau de bord sobre, dont la mise en page reprend des conventions d'interfaces financières éprouvées. | Should | 5 |
+
+Les références de design sont choisies parmi des modèles publiés et cités dans le dépôt, puis adaptés ; aucune maquette n'est générée de zéro sans validation terrain.
+
