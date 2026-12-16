@@ -52,26 +52,26 @@ Scénario : synchronisation sans double paiement
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 |
-| D2 | En tant que trésorière, je veux un plafond journalier par portefeuille, pour limiter l'effet d'une erreur ou d'une fraude. | Must | 3 |
-| D3 | En tant que trésorière, je veux qu'un paiement qui dépasse le plafond soit refusé avec un motif clair, et non perdu. | Must | 2 |
+| D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 — *livré dans l'API* : vérification du nom titulaire ; pas encore d'écran dans le back-office |
+| D2 | En tant que trésorière, je veux un plafond journalier par portefeuille, pour limiter l'effet d'une erreur ou d'une fraude. | Must | 3 — *livré dans l'API* |
+| D3 | En tant que trésorière, je veux qu'un paiement qui dépasse le plafond soit refusé avec un motif clair, et non perdu. | Must | 2 — *livré dans l'API* : refus en 422, aucun solde modifié |
 | D4 | En tant que directeur, je veux consulter le journal des vérifications et des refus de plafond. | Should | 3 |
 
-Le plafond est appliqué au total des sorties (retraits et transferts) du jour, calendrier UTC. Un refus ne modifie aucun solde.
+Le plafond est appliqué au total des sorties (retraits, transferts et remboursements) du jour, calendrier UTC. Un refus ne modifie aucun solde.
 
 ## Épopée E : Rembourser une erreur
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| E1 | En tant que trésorière, je veux rembourser une collecte payée par erreur, avec une écriture inverse traçable, sans effacer le paiement d'origine. | Must | 5 |
-| E2 | En tant que système, je veux qu'un remboursement ne dépasse jamais le montant payé et ne soit exécuté qu'une fois, même rejoué. | Must | 3 |
+| E1 | En tant que trésorière, je veux rembourser une collecte payée par erreur, avec une écriture inverse traçable, sans effacer le paiement d'origine. | Must | 5 — *livré dans l'API* |
+| E2 | En tant que système, je veux qu'un remboursement ne dépasse jamais le montant payé et ne soit exécuté qu'une fois, même rejoué. | Must | 3 — *livré dans l'API* |
 | E3 | En tant que producteur, je veux que mon relevé affiche le remboursement lié à un paiement. | Should | 2 |
 
 ## Épopée F : Interfaces et design
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| F1 | En tant qu'agent, je veux me connecter avec une clé remise par la coopérative, et voir clairement quand elle est refusée. | Must | 3 |
+| F1 | En tant qu'agent, je veux me connecter avec une clé remise par la coopérative, et voir clairement quand elle est refusée. | Must | 3 — *partiel* : la clé est configurée au lancement de l'app, le refus est signalé ; pas d'écran de connexion |
 | F2 | En tant qu'agent, je veux des écrans lisibles en plein soleil et utilisables d'une seule main, validés sur le terrain. | Should | 5 |
 | F3 | En tant que trésorière, je veux un tableau de bord sobre, dont la mise en page reprend des conventions d'interfaces financières éprouvées. | Should | 5 |
 
