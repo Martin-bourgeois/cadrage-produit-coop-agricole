@@ -45,7 +45,7 @@ Scénario : synchronisation sans double paiement
 |---|---|---|---|
 | C1 | En tant que directeur, je veux voir volumes collectés, montants dus et payés, par semaine. | Should | 5 |
 | C2 | En tant que trésorière, je veux exporter le rapprochement mensuel (collectes ↔ paiements). | Must | 3 — *livré* : export CSV depuis l'app, séparateur « ; » |
-| C3 | En tant qu'administrateur, je veux gérer les comptes des agents et leurs droits. | Must | 3 — *livré (étape 1)* : clés API par rôle (agent, caisse, administrateur) ; gestion des clés hors ligne |
+| C3 | En tant qu'administrateur, je veux gérer les comptes des agents et leurs droits. | Must | 3 — *partiel* : clés API par rôle dans l'API (agent, caisse, administrateur) ; pas encore de gestion des comptes dans l'app |
 | C4 | Prévisions de récolte par village. | Won't (cette version) | — |
 
 ## Épopée D : Contrôler les mouvements d'argent
