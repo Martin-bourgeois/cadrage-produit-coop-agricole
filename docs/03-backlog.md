@@ -55,7 +55,7 @@ Scénario : synchronisation sans double paiement
 | D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 — *livré dans l'API* : vérification du nom titulaire ; pas encore d'écran dans le back-office |
 | D2 | En tant que trésorière, je veux un plafond journalier par portefeuille, pour limiter l'effet d'une erreur ou d'une fraude. | Must | 3 — *livré dans l'API* |
 | D3 | En tant que trésorière, je veux qu'un paiement qui dépasse le plafond soit refusé avec un motif clair, et non perdu. | Must | 2 — *livré dans l'API* : refus en 422, aucun solde modifié |
-| D4 | En tant que directeur, je veux consulter le journal des vérifications et des refus de plafond. | Should | 3 |
+| D4 | En tant que directeur, je veux consulter le journal des vérifications et des refus de plafond. | Should | 3 — *livré dans l'API* : `GET /audit` |
 
 Le plafond est appliqué au total des sorties (retraits, transferts et remboursements) du jour, calendrier UTC. Un refus ne modifie aucun solde.
 
