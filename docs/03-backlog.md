@@ -52,7 +52,7 @@ Scénario : synchronisation sans double paiement
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 — *livré dans l'API* : vérification du nom titulaire ; pas encore d'écran dans le back-office |
+| D1 | En tant que trésorière, je veux qu'un producteur ne puisse recevoir de paiement qu'après vérification de son identité (nom et numéro confirmés). | Must | 5 — *livré* : API, back-office (confirmation du nom), app (contrôle sur place puis confirmation) |
 | D2 | En tant que trésorière, je veux un plafond journalier par portefeuille, pour limiter l'effet d'une erreur ou d'une fraude. | Must | 3 — *livré dans l'API* |
 | D3 | En tant que trésorière, je veux qu'un paiement qui dépasse le plafond soit refusé avec un motif clair, et non perdu. | Must | 2 — *livré dans l'API* : refus en 422, aucun solde modifié |
 | D4 | En tant que directeur, je veux consulter le journal des vérifications et des refus de plafond. | Should | 3 — *livré dans l'API* : `GET /audit` |
@@ -63,17 +63,17 @@ Le plafond est appliqué au total des sorties (retraits, transferts et rembourse
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| E1 | En tant que trésorière, je veux rembourser une collecte payée par erreur, avec une écriture inverse traçable, sans effacer le paiement d'origine. | Must | 5 — *livré dans l'API* |
+| E1 | En tant que trésorière, je veux rembourser une collecte payée par erreur, avec une écriture inverse traçable, sans effacer le paiement d'origine. | Must | 5 — *livré* : API et back-office |
 | E2 | En tant que système, je veux qu'un remboursement ne dépasse jamais le montant payé et ne soit exécuté qu'une fois, même rejoué. | Must | 3 — *livré dans l'API* |
-| E3 | En tant que producteur, je veux que mon relevé affiche le remboursement lié à un paiement. | Should | 2 |
+| E3 | En tant que producteur, je veux que mon relevé affiche le remboursement lié à un paiement. | Should | 2 — *livré* : relevé dans l'app, remboursements inclus |
 
 ## Épopée F : Interfaces et design
 
 | ID | Story | Priorité | Points |
 |---|---|---|---|
-| F1 | En tant qu'agent, je veux me connecter avec une clé remise par la coopérative, et voir clairement quand elle est refusée. | Must | 3 — *partiel* : la clé est configurée au lancement de l'app, le refus est signalé ; pas d'écran de connexion |
-| F2 | En tant qu'agent, je veux des écrans lisibles en plein soleil et utilisables d'une seule main, validés sur le terrain. | Should | 5 |
-| F3 | En tant que trésorière, je veux un tableau de bord sobre, dont la mise en page reprend des conventions d'interfaces financières éprouvées. | Should | 5 |
+| F1 | En tant qu'agent, je veux me connecter avec une clé remise par la coopérative, et voir clairement quand elle est refusée. | Must | 3 — *livré* : écran de connexion, clé vérifiée auprès de l'API, refus signalé |
+| F2 | En tant qu'agent, je veux des écrans lisibles en plein soleil et utilisables d'une seule main, validés sur le terrain. | Should | 5 — *partiel* : thème centralisé dans l'app ; revue des contrastes, des cibles tactiles et test terrain restent à faire |
+| F3 | En tant que trésorière, je veux un tableau de bord sobre, dont la mise en page reprend des conventions d'interfaces financières éprouvées. | Should | 5 — *livré* : refonte du dashboard React, inspirée des conventions visuelles de shadcn/ui (sans copie de code) |
 
 Les références de design sont choisies parmi des modèles publiés et cités dans le dépôt, puis adaptés ; aucune maquette n'est générée de zéro sans validation terrain.
 
