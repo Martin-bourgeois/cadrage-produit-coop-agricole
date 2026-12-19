@@ -10,7 +10,7 @@ Priorisation **MoSCoW** (Must, Should, Could, Won't) et estimation en points (su
 | A2 | En tant qu'agent, je veux saisir une livraison (produit, poids, prix au kilo) **sans réseau**, pour ne pas bloquer la file d'attente. | Must | 5 |
 | A3 | En tant qu'agent, je veux voir le montant calculé avant de valider, pour l'annoncer au producteur. | Must | 2 |
 | A4 | En tant qu'agent, je veux que mes saisies partent automatiquement quand le réseau revient. | Must | 8 — *livré* : relance toutes les 30 s tant qu'il reste des collectes en attente |
-| A5 | En tant qu'agent, je veux corriger une saisie non encore synchronisée. | Should | 3 |
+| A5 | En tant qu'agent, je veux corriger une saisie non encore synchronisée. | Should | 3 — *livré* : tap sur une collecte en attente ; une collecte déjà envoyée ne se modifie plus |
 | A6 | En tant qu'agent, je veux scanner la carte du producteur (QR) pour éviter les homonymes. | Could | 5 |
 
 ### Critères d'acceptation : A2 et A4
@@ -34,7 +34,7 @@ Scénario : synchronisation sans double paiement
 | ID | Story | Priorité | Points |
 |---|---|---|---|
 | B1 | En tant que trésorière, je veux approvisionner le portefeuille de la coopérative par mobile money. | Must | 5 |
-| B2 | En tant que système, je veux payer chaque collecte validée sur le portefeuille du producteur, **une seule fois**. | Must | 8 |
+| B2 | En tant que système, je veux payer chaque collecte validée sur le portefeuille du producteur, **une seule fois**. | Must | 8 — *livré* : clé d'idempotence par collecte, testée en parallèle sur PostgreSQL |
 | B3 | En tant que trésorière, je veux voir les paiements échoués (solde insuffisant…) et les relancer. | Must | 3 |
 | B4 | En tant que productrice, je veux recevoir un SMS avec le détail de ma livraison et du paiement. | Should | 3 |
 | B5 | En tant que trésorière, je veux payer en lot toutes les collectes d'une journée. | Could | 5 |
